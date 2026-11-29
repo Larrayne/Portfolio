@@ -27,5 +27,6 @@
     "tailwindcss": "^4.2.4",
     "vite": "^8.0.10",
     "vitest": "^5.1.0"
-  }
+  },
+  "description": "Larrayne.dev \u2014 an editorial personal brand for software engineering and quality assurance."
 }
