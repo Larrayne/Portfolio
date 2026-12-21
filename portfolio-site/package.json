@@ -20,7 +20,7 @@
     "@tailwindcss/postcss": "^4.3.1",
     "@vitejs/plugin-vue": "^6.0.6",
     "@vitest/ui": "^5.1.0",
-    "@vue/test-utils": "^2.4.11",
+    "@vue/test-utils": "^2.6.0",
     "autoprefixer": "^10.5.0",
     "happy-dom": "^21.0.4",
     "postcss": "^8.5.13",
@@ -28,5 +28,11 @@
     "vite": "^8.0.10",
     "vitest": "^5.1.0"
   },
-  "description": "Larrayne.dev \u2014 an editorial personal brand for software engineering and quality assurance."
+  "description": "Larrayne.dev — an editorial personal brand for software engineering and quality assurance.",
+  "overrides": {
+    "js-beautify": {
+      "glob": "14.0.9"
+    },
+    "minimatch": "11.0.19"
+  }
 }
