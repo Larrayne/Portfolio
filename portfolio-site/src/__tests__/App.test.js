@@ -1,6 +1,7 @@
-import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
-import App from '../App.vue';
+
+import { describe, it, expect } from 'vitest'
+import { mount } from '@vue/test-utils'
+import App from '../App.vue'
 
 describe('App.vue', () => {
   const mountApp = () => mount(App, {
@@ -18,17 +19,22 @@ describe('App.vue', () => {
     },
   })
 
-  it('renders the four configured navigation links', () => {
+  it('renders all six configured navigation links', () => {
     const wrapper = mountApp()
 
     expect(wrapper.find('nav[aria-label="Main navigation"]').exists()).toBe(true)
+
     const links = wrapper.findAll('nav a')
+
     expect(links.map((link) => link.attributes('data-to'))).toEqual([
       '/',
-      '/projects',
       '/about',
+      '/skills',
+      '/projects',
+      '/experience',
       '/contact',
     ])
+
     expect(wrapper.find('[data-test="route-view"]').exists()).toBe(true)
   })
 
@@ -41,10 +47,12 @@ describe('App.vue', () => {
     expect(navigation.classes()).not.toContain('is-open')
 
     await toggle.trigger('click')
+
     expect(toggle.attributes('aria-expanded')).toBe('true')
     expect(navigation.classes()).toContain('is-open')
 
     await wrapper.get('nav a[data-to="/projects"]').trigger('click')
+
     expect(toggle.attributes('aria-expanded')).toBe('false')
     expect(navigation.classes()).not.toContain('is-open')
   })

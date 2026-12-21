@@ -1,54 +1,62 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+
+import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import Home from '../pages/homePage.vue'
 
-describe('home number game', () => {
-  afterEach(() => {
-    vi.restoreAllMocks()
-  })
+describe('Home.vue', () => {
+  it('introduces Larrayne as a Software Engineer and Test Analyst', () => {
+    const wrapper = mount(Home, {
+      global: {
+        stubs: ['RouterLink'],
+      },
+    })
 
-  it('introduces the developer and previews selected work', () => {
-    const wrapper = mount(Home)
-
-    expect(wrapper.get('h1').text()).toContain('Thoughtful')
+    expect(wrapper.get('h1').text()).toContain('Software quality.')
+    expect(wrapper.text()).toContain('Engineering precision.')
     expect(wrapper.text()).toContain('Hello, I’m Larrayne.')
-    expect(wrapper.findAll('.work-preview')).toHaveLength(3)
-    expect(wrapper.text()).toContain('Waste Sorting App')
-    expect(wrapper.text()).toContain('Testing')
   })
 
-  it('gives a higher-or-lower hint for a valid guess', async () => {
-    vi.spyOn(Math, 'random').mockReturnValue(0.3)
-    const wrapper = mount(Home)
-
-    await wrapper.get('#number-guess').setValue('4')
-    await wrapper.get('.mini-game-form').trigger('submit')
-
-    expect(wrapper.get('#game-feedback').text()).toBe('A little higher! Try again.')
+ it('displays the two selected project previews', () => {
+  const wrapper = mount(Home, {
+    global: {
+      stubs: {
+        RouterLink: {
+          props: ['to'],
+          template: '<a :href="to"><slot /></a>',
+        },
+      },
+    },
   })
 
-  it('celebrates a correct guess and lets the visitor start again', async () => {
-    vi.spyOn(Math, 'random').mockReturnValue(0.3)
-    const wrapper = mount(Home)
+  const previews = wrapper.findAll('.work-preview')
 
-    await wrapper.get('#number-guess').setValue('7')
-    await wrapper.get('.mini-game-form').trigger('submit')
+  expect(previews).toHaveLength(2)
 
-    expect(wrapper.get('#game-feedback').text()).toBe('You got it in 1 guess! Nice one.')
-    expect(wrapper.get('#number-guess').element.disabled).toBe(true)
+  expect(previews[0].text()).toContain('Portfolio Site')
+  expect(previews[0].text()).toContain('Vue & CI/CD')
 
-    await wrapper.get('button[type="button"]').trigger('click')
+  expect(previews[1].text()).toContain('Waste Sorting App')
+  expect(previews[1].text()).toContain('REST API')
+})
 
-    expect(wrapper.get('#game-feedback').text()).toBe('Pick a number from 1 to 20.')
-    expect(wrapper.get('#number-guess').element.disabled).toBe(false)
-  })
+it('provides navigation to projects, about, skills and contact', () => {
+    const wrapper = mount(Home, {
+      global: {
+        stubs: {
+          RouterLink: {
+            props: ['to'],
+            template: '<a :href="to"><slot /></a>',
+          },
+        },
+      },
+    })
 
-  it('rejects guesses outside the game range', async () => {
-    const wrapper = mount(Home)
+    const destinations = wrapper.findAll('a')
+      .map((link) => link.attributes('href'))
 
-    await wrapper.get('#number-guess').setValue('21')
-    await wrapper.get('.mini-game-form').trigger('submit')
-
-    expect(wrapper.get('#game-feedback').text()).toBe('Enter a whole number from 1 to 20.')
+    expect(destinations).toContain('/projects')
+    expect(destinations).toContain('/about')
+    expect(destinations).toContain('/skills')
+    expect(destinations).toContain('/contact')
   })
 })
